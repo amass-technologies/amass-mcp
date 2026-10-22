@@ -1,3 +1,5 @@
+[![M8ven Score](https://m8ven.ai/badge/mcp/amass-technologies-amass-mcp-xtdlex?v=d74d41136463419df38704da61b9d7a5)](https://m8ven.ai/mcp/amass-technologies-amass-mcp-xtdlex?s=readme)
+
 # Amass MCP server
 
 Amass is a remote [MCP](https://modelcontextprotocol.io) server for life-science
