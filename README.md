@@ -38,7 +38,7 @@ patents ↔ drugs/publications.
 | Core | Contents |
 | --- | --- |
 | **BioMedCore** | 43M+ biomedical publications (PubMed/PMC-derived) with abstracts, authors, journal metadata, citations, MeSH terms and optional fulltext, plus conference abstracts from society meetings |
-| **TrialCore** | 1.2M+ clinical trials (ClinicalTrials.gov + WHO ICTRP non-US registries) with phase, status, sponsor and collaborators, conditions, interventions and arms, enrollment, registered endpoints and posted results |
+| **TrialCore** | 1.2M+ clinical trials (ClinicalTrials.gov + WHO ICTRP non-US registries) with phase, status, sponsor and collaborators, investigators, conditions, interventions and arms, enrollment, eligibility, registered endpoints and posted results |
 | **DrugCore** | 22K+ harmonized drugs/molecules (ChEMBL-anchored) with modality, clinical stage, chemical structure, synonyms and trade names |
 | **GeneCore** | 43K+ harmonized genes (Ensembl-anchored) with biotype, RefSeq summary, tractability/safety intelligence and UniProt protein annotations |
 | **RegulatoryCore** | Unified FDA + EMA authorizations with approval status, orphan designations, and parsed source documents (labels, SmPCs, reviews, EPARs) |
@@ -47,16 +47,29 @@ patents ↔ drugs/publications.
 Each Core has a `search_amass_<core>_records` tool for discovery and a
 `get_amass_<core>_record` tool for fetching a known identifier. RegulatoryCore
 adds `get_amass_regulatorycore_document_section` for full source-document text,
-and `send_feedback` reports data issues straight to the Amass data team.
+and its search takes an `amassId` to look inside one authorization's documents.
+`send_feedback` reports data issues straight to the Amass data team.
+
+In clients that support [MCP Apps](https://modelcontextprotocol.io/extensions/apps/overview),
+`render` shows the records behind an answer in one interactive view, with a tab
+per Core. It takes the `resultId` of each search and get result to show, runs no
+search and uses no credits.
 
 Every search tool takes a `limit` (1–50, default 10). Every search except
 PatentCore also takes `minLastUpdateDate` and `minCreateDate`, which filter on
 when Amass last updated a record or first ingested it. Use them for "what
 changed since I last looked" questions. Publication, patent, trial start and
-trial completion dates can be bounded on both ends, and BioMedCore search can be
-narrowed to given journals (`journalIssns`) or publication types
-(`publicationTypes`, e.g. `Clinical Trial` or `Conference`). Every record
-carries a `url` that links to its source.
+trial completion dates can be bounded on both ends, and every date filter accepts
+a day, a month (`YYYY-MM`) or a year (`YYYY`). BioMedCore search can be narrowed
+to given journals (`journalIssns`) or publication types (`publicationTypes`, e.g.
+`Clinical Trial` or `Conference`). Every record carries a `url` that links to its
+source.
+
+TrialCore search finds a company's trials, including its affiliates', when the
+query names the company, and an investigator's trials when it gives their name
+with a forename or initial. It can also filter by whom a trial enrolls (`sex`,
+`ageGroups`, `healthyVolunteers`), by site country (`facilityCountries`) and by
+registry (`sourceRegistry`).
 
 Website: <https://amass.tech> · Platform: <https://platform.amass.tech> ·
 API docs: <https://mcp.amass.tech/api/doc>
